@@ -1,13 +1,48 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ClonProyectoVite | Unsplash</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PinSplash — Unsplash Pinterest Clone</title>
+<link rel="icon" href="/favicon.svg" />
+<link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<header class="app-header">
+<div class="container header-inner">
+<a id="logo" href="#" class="logo" aria-label="Inicio">Pinterest</a>
+<form id="search-form" class="search" autocomplete="off">
+<input
+id="search-input"
+type="text"
+placeholder="Busca fotos (p. ej. gatos, montañas)"
+aria-label="Buscar fotos"
+required
+/>
+<button type="submit" class="btn">Buscar</button>
+</form>
+</div>
+</header>
+
+<main class="container main">
+<section id="results" class="masonry" aria-live="polite"></section>
+</main>
+
+<template id="card-template">
+<article class="card masonry-item">
+<a class="thumb" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" alt="" />
+</a>
+<footer class="meta">
+<a class="user" target="_blank" rel="noopener noreferrer">
+<img class="avatar" alt="" />
+<span class="name"></span>
+</a>
+<span class="likes" title="Me gusta">❤ <b class="count"></b></span>
+</footer>
+</article>
+</template>
+
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>

@@ -1,0 +1,45 @@
+:root{
+--bg: #ffffff;
+--text: #111111;
+--muted: #6b7280;
+--border: #e5e7eb;
+--accent: #e60023; /* rojo Pinterest */
+}
+*{ box-sizing: border-box; }
+html, body{ margin:0; padding:0; height:100%; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+
+.container{ width: min(1200px, 100%); margin-inline:auto; padding-inline: 1rem; }
+
+.app-header{ position: sticky; top:0; z-index:10; background:rgba(255,255,255,0.9); backdrop-filter: saturate(180%) blur(10px); border-bottom:1px solid var(--border); }
+.header-inner{ display:flex; align-items:center; gap:1rem; padding-block: .75rem; }
+.logo{ font-weight:800; letter-spacing:.2px; text-decoration:none; color:var(--text); font-size:1.25rem; }
+
+.search{ display:flex; align-items:center; gap:.5rem; flex:1; }
+.search input{ flex:1; border:1px solid var(--border); border-radius:999px; padding:.65rem 1rem; outline:none; font-size:1rem; background:#fafafa; }
+.search input:focus{ border-color:#cbd5e1; background:#fff; box-shadow:0 0 0 3px rgba(59,130,246,.15); }
+.btn{ border:none; border-radius:999px; padding:.65rem 1rem; background:var(--accent); color:white; font-weight:600; cursor:pointer; }
+.btn:hover{ filter:brightness(.95); }
+
+.main{ padding-block:1rem 2rem; }
+
+/* Masonry con columnas CSS */
+.masonry{ column-gap: 1rem; }
+.masonry-item{ break-inside: avoid; display:inline-block; width:100%; margin: 0 0 1rem; }
+
+.card{ background:#fff; border:1px solid var(--border); border-radius:1rem; overflow:hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card .thumb img{ display:block; width:100%; height:auto; }
+.meta{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.6rem .75rem; }
+.user{ display:flex; align-items:center; gap:.5rem; text-decoration:none; color:inherit; }
+.avatar{ width:28px; height:28px; border-radius:50%; display:block; border:1px solid var(--border); }
+.name{ font-size:.95rem; font-weight:600; }
+.likes{ font-size:.9rem; color:var(--muted); }
+
+.error{ padding:1rem; text-align:center; color:#b91c1c; background:#fee2e2; border:1px solid #fecaca; border-radius:.75rem; }
+.empty{ text-align:center; color:var(--muted); padding:2rem; }
+
+/* Responsivo: número de columnas */
+@media (min-width: 380px){ .masonry{ column-count: 1; } }
+@media (min-width: 480px){ .masonry{ column-count: 2; } }
+@media (min-width: 768px){ .masonry{ column-count: 3; } }
+@media (min-width: 1024px){ .masonry{ column-count: 4; } }
+@media (min-width: 1440px){ .masonry{ column-count: 5; } }
